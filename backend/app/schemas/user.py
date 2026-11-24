@@ -17,6 +17,7 @@ class UserResponse(UserBase):
     id: UUID  # <-- Изменено на UUID
     role: UserRole # <-- Добавлена роль
     telegram_id: int | None = None
+    receive_emails: bool
 
     class Config:
         from_attributes = True
@@ -29,3 +30,7 @@ class Token(BaseModel):
 
 class TokenRefreshRequest(BaseModel):
     refresh_token: str
+
+class EmailChange(BaseModel):
+    new_email: EmailStr
+    password: str  # Текущий пароль для подтверждения

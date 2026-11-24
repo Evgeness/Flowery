@@ -8,6 +8,7 @@ import PlantSelection from '../page/PlantSelection';
 import PlantDetails from '../page/PlantDetails';
 import Layout from '../shared/ui/Layout'; // или откуда вы его импортируете
 import ProtectedRoute from './ProtectedRoute'; // <-- Наш новый компонент
+import Profile from '../page/Profile';
 
 function App() {
   return (
@@ -24,6 +25,7 @@ function App() {
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/select-plant" element={<PlantSelection />} />
             <Route path="/plant/:id" element={<PlantDetails />} />
+            <Route path="/profile" element={<Profile />} />
           </Route>
         </Route>
 

@@ -29,13 +29,15 @@ async def create_plant(db: AsyncSession, plant_in: PlantCreate) -> Plant:
         name=plant_in.name,
         description=plant_in.description,
         watering_interval_days=plant_in.watering_interval_days,
-        image_url=plant_in.image_url  
+        image_url=plant_in.image_url,
+        light_requirements=plant_in.light_requirements,
+        temperature_range=plant_in.temperature_range  
     )
     db.add(db_plant)
     await db.commit()
     await db.refresh(db_plant)
     return db_plant
-
+    
 async def update_plant(db: AsyncSession, plant_id: int, plant_in: PlantUpdate) -> Plant | None:
     """Обновить информацию о растении в каталоге (Админ)."""
     result = await db.execute(select(Plant).where(Plant.id == plant_id))

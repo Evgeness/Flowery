@@ -1,7 +1,7 @@
 // src/components/Layout.tsx
 import { Box, Drawer, List, ListItem, ListItemButton, ListItemText, ListItemIcon, Typography } from '@mui/material';
 // Добавили иконку Logout
-import { Yard, Add, Logout } from '@mui/icons-material'; 
+import { Yard, Add, Logout, Person} from '@mui/icons-material'; 
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom'; // Добавили useNavigate
 
 const drawerWidth = 240;
@@ -13,6 +13,7 @@ export default function Layout() {
   const menuItems = [
     { text: 'Мои растения', icon: <Yard />, path: '/dashboard' },
     { text: 'Добавить растение', icon: <Add />, path: '/select-plant' },
+    { text: 'Профиль', icon: <Person />, path: '/profile' },
   ];
 
   // Функция выхода (Пункт 5 задания)

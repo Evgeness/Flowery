@@ -7,6 +7,8 @@ class PlantBase(BaseModel):
     description: str
     watering_interval_days: int
     image_url: str | None = None
+    light_requirements: str | None = None  
+    temperature_range: str | None = None
 
 # НОВОЕ: Для создания растения админом
 class PlantCreate(PlantBase):

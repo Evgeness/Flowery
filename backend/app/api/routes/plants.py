@@ -187,3 +187,41 @@ async def upload_plant_image(
     await db.refresh(plant)
     
     return plant
+
+# Эндпоинт для получения списка растений "пора полить" (вызывается ботом)
+@router.get("/my-plants/pending")
+async def get_pending_plants(db: AsyncSession = Depends(get_db)):
+    now = datetime.utcnow()
+    # Ищем растения, у которых дата полива наступила, и у юзера есть telegram_id
+    result = await db.execute(
+        select(UserPlant, User, Plant)
+        .join(User, UserPlant.user_id == User.id)
+        .join(Plant, UserPlant.plant_id == Plant.id)
+        .where(UserPlant.next_watering_at <= now)
+        .where(User.telegram_id != None)
+    )
+    
+    # Формируем ответ
+    items = []
+    for user_plant, user, plant in result.all():
+        items.append({
+            "id": user_plant.id,
+            "telegram_id": user.telegram_id,
+            "plant_name": user_plant.custom_name or plant.name
+        })
+    return items
+
+# Эндпоинт для подтверждения полива из бота
+@router.post("/my-plants/{user_plant_id}/water-bot")
+async def water_from_bot(user_plant_id: int, telegram_id: int, db: AsyncSession = Depends(get_db)):
+    # Находим пользователя по telegram_id
+    result = await db.execute(select(User).where(User.telegram_id == telegram_id))
+    user = result.scalar_one_or_none()
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found")
+        
+    # Вызываем ту же логику, что и для сайта
+    updated = await crud_plant.water_user_plant(db, user_id=user.id, user_plant_id=user_plant_id)
+    if not updated:
+        raise HTTPException(status_code=404, detail="Plant not found")
+    return {"status": "ok"}

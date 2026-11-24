@@ -20,6 +20,8 @@ class User(Base):
     
     # НОВОЕ ПОЛЕ:
     is_active: Mapped[bool] = mapped_column(Boolean, default=True) 
+
+    receive_emails: Mapped[bool] = mapped_column(Boolean, default=True)
     
     telegram_id: Mapped[int | None] = mapped_column(BigInteger, unique=True, nullable=True)
 

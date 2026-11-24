@@ -14,6 +14,8 @@ interface UserPlantDetails {
     description: string;
     watering_interval_days: number;
     image_url: string | null;
+    light_requirements: string | null;   
+    temperature_range: string | null; 
   };
 }
 
@@ -112,9 +114,20 @@ export default function PlantDetails() {
         
         <Typography variant="h6" gutterBottom sx={{ mt: 3, fontWeight: 'bold' }}>Как ухаживать:</Typography>
         <Stack spacing={1} sx={{ mb: 4 }}>
-          <Typography>💧 Полив: Раз в {plant.plant.watering_interval_days} дней</Typography>
-          <Typography>☀️ Свет: Яркий рассеянный</Typography>
-          <Typography>🌡️ Температура: +18...+25°C</Typography>
+          {/* Полив (уже был динамическим) */}
+          <Typography>
+            💧 Полив: {plant.plant.watering_interval_days === 1 ? 'Каждый день' : `Раз в ${plant.plant.watering_interval_days} дн.`}
+          </Typography>
+          
+          {/* Свет (теперь динамический) */}
+          <Typography>
+            ☀️ Свет: {plant.plant.light_requirements || 'Не указано'}
+          </Typography>
+          
+          {/* Температура (теперь динамическая) */}
+          <Typography>
+            🌡️ Температура: {plant.plant.temperature_range || 'Не указано'}
+          </Typography>
         </Stack>
 
         {/* НОВЫЙ БЛОК: Кнопка удаления */}
